@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M4M Audio — Dengarkan Perbedaannya</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #FFC857;
+    --gold-light: #FFE28A;
+    --gold-dim: #B28500;
+    --black: #050505;
+    --off-black: #131313;
+    --surface: #141414;
+    --surface-2: #212121;
+    --text-primary: #FFF8EA;
+    --text-secondary: #C6BDAF;
+    --text-muted: #8C8579;
+    --border: rgba(255,200,87,0.2);
+    --shadow-glow: rgba(255,200,87,0.14);
+  }
+
+  body {
+    background: var(--black);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background: rgba(10,10,10,0.95);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .site-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .logo-num {
+    font-size: 1.5em;
+    font-weight: 400;
+  }
+
+  .site-nav {
+    display: flex;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .site-nav a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .site-nav a:hover { color: var(--text-primary); }
+
+  .site-nav .nav-btn {
+    padding: 0.85rem 1.5rem;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    color: var(--gold);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: calc(100vh - 86px);
+    display: grid;
+    place-items: center;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 18% 22%, rgba(255,200,87,0.18), transparent 22%), radial-gradient(circle at 82% 12%, rgba(255,255,255,0.05), transparent 20%), radial-gradient(circle at 50% 92%, rgba(255,255,255,0.06), transparent 16%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    width: min(1120px, 100%);
+    display: grid;
+    gap: 2.5rem;
+    justify-items: center;
+  }
+
+  .hero-copy {
+    text-align: center;
+    max-width: 720px;
+  }
+
+  .hero-panel {
+    width: min(440px, 100%);
+    padding: 2.5rem 2rem;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 36px 80px rgba(0,0,0,0.25);
+    color: var(--text-secondary);
+  }
+
+  .hero-panel-label {
+    display: inline-flex;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .hero-panel-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.75rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .hero-panel-copy {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--text-secondary);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.02;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.25vw, 1.45rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    max-width: 600px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .hero-cta,
+  .hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 36px;
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .hero-cta {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-cta:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  .hero-secondary {
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text-secondary);
+  }
+
+  .hero-secondary:hover { color: var(--text-primary); border-color: var(--gold); }
+
+  @media (min-width: 860px) {
+    .hero-inner {
+      grid-template-columns: minmax(360px, 1fr) 420px;
+      align-items: center;
+      text-align: left;
+    }
+
+    .hero-copy { text-align: left; }
+
+    .hero-actions { justify-content: center; }
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--gold-dim), transparent);
+    margin: 4rem auto 0;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  /* SECTION BASE */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  .section-body {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 560px;
+    line-height: 1.85;
+  }
+
+  /* INTRO STATEMENT */
+  .intro {
+    padding: 5rem 2rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .intro-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-primary);
+    max-width: 760px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.4;
+  }
+
+  .intro-quote strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+
+  .intro-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* PRODUCT GRID */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 0 auto;
+    max-width: 1100px;
+  }
+
+  .product-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    padding: 2.5rem 2rem;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 18px 40px var(--shadow-glow);
+    transition: transform 0.35s ease, background 0.35s ease;
+  }
+
+  .product-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.05); }
+
+  .product-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .product-tagline {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .product-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .spec-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .spec-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .spec-list li:last-child { border-bottom: none; }
+
+  .spec-key {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .spec-val {
+    color: var(--text-primary);
+    font-weight: 500;
+    text-align: right;
+  }
+
+  /* WHY M4M */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .why-item {
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    background: rgba(255,255,255,0.03);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.14);
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .why-item:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .why-icon {
+    font-size: 1.75rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .why-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .why-body {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  /* PROCESS */
+  .process {
+    padding: 6rem 2rem;
+    background: var(--surface);
+  }
+
+  .process-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .process-inner .section-title {
+    max-width: 500px;
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .process-step {
+    padding: 0 2rem 0 0;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .step-body {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  /* TESTIMONIAL */
+  .testimonial {
+    padding: 7rem 2rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 300;
+    font-style: italic;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+
+  .testimonial-author {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .testimonial-role {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 8rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-title em { font-style: italic; color: var(--gold-light); }
+
+  .cta-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 16px 40px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-secondary {
+    padding: 16px 40px;
+    border: 1px solid var(--text-muted);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-tagline {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BVZCX7JBCN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BVZCX7JBCN');
+</script>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="site-header">
+  <div class="site-logo">M<span class="logo-num">4</span>M AUDIO</div>
+  <nav class="site-nav">
+    <a href="index.html">Beranda</a>
+    <a href="tentang.html">Tentang</a>
+    <a href="proses.html">Proses</a>
+    <a href="konsultasi.html" class="nav-btn">Konsultasi</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Premium Car Audio Indonesia</p>
+      <h1 class="hero-title">Bukan Sekadar Suara.<br><em>Sebuah Pengalaman.</em></h1>
+      <p class="hero-subtitle">Ketika setiap kilometer perjalanan Anda layak diiringi audio yang sempurna.</p>
+      <div class="hero-actions">
+        <a href="tentang.html" class="hero-cta">Pelajari Tentang Kami →</a>
+        <a href="tentang.html#mengapa" class="hero-secondary">Lihat Kelebihan</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-divider"></div>
+</div>
+
+<!-- INTRO STATEMENT -->
+<div class="intro">
+  <p class="intro-quote">Mobil Anda bukan hanya alat transportasi — <strong>ia adalah ruang privat Anda</strong>. M4M Audio hadir untuk memastikan setiap nada, setiap bas, dan setiap detail musik tersampaikan dengan kejernihan yang belum pernah Anda rasakan sebelumnya.</p>
+  <p class="intro-sub">Dipercaya lebih dari 500+ pelanggan di seluruh Indonesia</p>
+</div>
+
+<!-- TENTANG -->
+<section id="tentang" class="section products-section">
+  <span class="section-label">Tentang Kami</span>
+  <h2 class="section-title">M4M Audio,<br><em>Ketelitian dalam Setiap Detail</em></h2>
+  <p class="section-body">Kami menggabungkan pengalaman teknisi terbaik dengan komponen premium untuk menghadirkan sistem audio mobil yang tidak hanya terdengar kuat, tapi terasa alami dan memikat.</p>
+  <div class="products">
+</div>
+</section>
+
+<section id="mengapa" class="section">
+  <span class="section-label">Mengapa M4M</span>
+  <h2 class="section-title">M4M Audio Mobil Jogja adalah bengkel spesialis modifikasi dan instalasi audio mobil terpercaya di wilayah Sleman, Yogyakarta.</h2>
+  <p class="section-body">Dipilih oleh komunitas dan klub otomotif lokal, M4M Audio dikenal karena reputasi solidnya dalam hasil suara yang detail, pemasangan rapi, dan layanan aftersales yang cepat.</p>
+  <div class="why-grid">
+    <div class="why-item">
+      <span class="why-icon">◈</span>
+      <div class="why-title">Komponen Pilihan</div>
+      <p class="why-body">Setiap unit melewati kurasi ketat — hanya komponen dengan toleransi rendah dan material premium yang lolos standar M4M Audio.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">◉</span>
+      <div class="why-title">Garansi 2 Tahun</div>
+      <p class="why-body">Investasi Anda terlindungi. Garansi resmi 24 bulan tersedia untuk seluruh lini produk dan layanan instalasi.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">◎</span>
+      <div class="why-title">Instalasi Tersertifikasi</div>
+      <p class="why-body">Teknisi bersertifikat menangani setiap pemasangan dengan teliti, memastikan kabel rapi, mounting kuat, dan hasil suara yang stabil.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">◇</span>
+      <div class="why-title">Konsultasi Gratis</div>
+      <p class="why-body">Tim kami siap membantu merancang sistem yang sesuai dengan mobil Anda, preferensi mendengarkan, dan anggaran.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<div id="proses" class="process">
+  <div class="process-inner">
+    <span class="section-label">Cara Kerja Kami</span>
+    <h2 class="section-title">Dari Konsultasi hingga <em>Suara Sempurna</em></h2>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Konsultasi</div>
+        <p class="step-body">Kami dengarkan kebutuhan dan preferensi audio Anda. Mobil apa, genre apa, budget berapa — semuanya jadi bahan pertimbangan kami.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Rekomendasi Sistem</div>
+        <p class="step-body">Tim teknisi menyusun paket sistem yang optimal — bukan yang paling mahal, tapi yang paling sesuai untuk Anda.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Instalasi Presisi</div>
+        <p class="step-body">Setiap komponen dipasang dengan standar tinggi. Tidak ada kabel asal selip, tidak ada mounting longgar.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Tuning & Uji</div>
+        <p class="step-body">Sistem di-tuning langsung di dalam kabin Anda, hingga respons frekuensi sempurna dan suara terasa alami dari segala posisi duduk.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="testimonial">
+  <blockquote class="testimonial-text">"Saya sudah coba berbagai brand sebelumnya. Tapi setelah pasang sistem M4M — baru saya mengerti apa artinya <em>benar-benar mendengarkan musik</em> di mobil."</blockquote>
+  <p class="testimonial-author">Rizky Ardian</p>
+  <p class="testimonial-role">Pelanggan M4M Audio · Jakarta Selatan</p>
+</div>
+<div class="cta-section">
+  <h2 class="cta-title">Siap Mengubah<br>Perjalanan Anda <em>Selamanya?</em></h2>
+  <p class="cta-sub">Jadwalkan konsultasi gratis hari ini. Tidak ada komitmen, tidak ada tekanan — hanya percakapan tentang audio yang Anda impikan.</p>
+  <div class="cta-buttons">
+    <a href="konsultasi.html" class="btn-primary">Konsultasi Gratis</a>
+    <a href="tentang.html" class="btn-secondary">Lihat Tentang</a>
+  </div>
+</div>
+<footer>
+  <div class="footer-logo">M<span class="logo-num">4</span>M AUDIO</div>
+  <p class="footer-tagline">Premium Car Audio · Indonesia</p>
+</footer>
+
+</body>
+</html>

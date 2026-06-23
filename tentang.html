@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang — M4M Audio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --black: #0A0A0A;
+    --off-black: #111111;
+    --surface: #161616;
+    --text-primary: #F0EDE6;
+    --text-secondary: #9A9690;
+    --text-muted: #5A5755;
+    --border: rgba(201,168,76,0.15);
+  }
+  body { background: var(--black); color: var(--text-primary); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+  a { color: inherit; }
+  .site-header { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 2rem; background: rgba(10,10,10,0.95); border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .site-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 300; letter-spacing: 0.28em; color: var(--gold); text-transform: uppercase; }
+  .logo-num { font-size: 1.5em; font-weight: 400; }
+  .site-nav { display: flex; gap: 1.75rem; flex-wrap: wrap; align-items: center; }
+  .site-nav a { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-secondary); text-decoration: none; transition: color 0.25s ease; }
+  .site-nav a:hover { color: var(--text-primary); }
+  .site-nav .nav-btn { padding: 0.85rem 1.5rem; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); }
+  .hero { min-height: calc(100vh - 86px); display: grid; place-items: center; padding: 5rem 2rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 18% 22%, rgba(201,168,76,0.1), transparent 24%), radial-gradient(circle at 82% 12%, rgba(255,255,255,0.03), transparent 22%), radial-gradient(circle at 50% 92%, rgba(255,255,255,0.04), transparent 18%); pointer-events: none; }
+  .hero-inner { position: relative; width: min(1120px, 100%); display: grid; gap: 2.5rem; justify-items: center; }
+  .hero-copy { text-align: center; max-width: 720px; }
+  .hero-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 5rem); font-weight: 300; line-height: 1.05; color: var(--text-primary); margin-bottom: 1rem; }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 300; font-style: italic; color: var(--text-secondary); margin-bottom: 2rem; max-width: 620px; }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .hero-cta, .hero-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 36px; border-radius: 999px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.3s ease; }
+  .hero-cta { border: 1px solid var(--gold); color: var(--gold); }
+  .hero-cta:hover { background: var(--gold); color: var(--black); }
+  .hero-secondary { border: 1px solid rgba(255,255,255,0.08); color: var(--text-secondary); }
+  .hero-secondary:hover { color: var(--text-primary); border-color: var(--gold); }
+  .section { padding: 6rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-label { font-size: 10px; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: block; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.15; margin-bottom: 1.5rem; }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-body { font-size: 15px; font-weight: 300; color: var(--text-secondary); max-width: 680px; line-height: 1.85; margin-bottom: 2rem; }
+  .feature-grid { display: grid; gap: 1.5rem; margin-top: 3rem; }
+  .why-grid { display: grid; gap: 1.5rem; margin-top: 3rem; }
+  .why-card { padding: 2rem; border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; background: rgba(255,255,255,0.03); }
+  .why-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.75rem; color: var(--text-primary); }
+  .why-card p { color: var(--text-secondary); line-height: 1.8; font-size: 14px; }
+  .feature-card { padding: 2rem; border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; background: rgba(255,255,255,0.03); }
+  .feature-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.75rem; color: var(--text-primary); }
+  .feature-card p { color: var(--text-secondary); line-height: 1.8; font-size: 14px; }
+  footer { padding: 3rem 2rem; border-top: 1px solid var(--border); text-align: center; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 1rem; }
+  .footer-tagline { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-muted); }
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BVZCX7JBCN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BVZCX7JBCN');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-logo">M<span class="logo-num">4</span>M AUDIO</div>
+  <nav class="site-nav">
+    <a href="index.html">Beranda</a>
+    <a href="tentang.html">Tentang</a>
+    <a href="proses.html">Proses</a>
+    <a href="konsultasi.html" class="nav-btn">Konsultasi</a>
+  </nav>
+</header>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Tentang M4M Audio</p>
+      <h1 class="hero-title">Dedikasi kami<br><em>untuk setiap perjalanan</em></h1>
+      <p class="hero-subtitle">M4M Audio Mobil Jogja adalah salah satu bengkel spesialis modifikasi dan instalasi audio mobil terpercaya yang berlokasi di wilayah Sleman, Yogyakarta. Bengkel ini dikenal memiliki reputasi yang solid di kalangan pencinta otomotif, khususnya komunitas dan klub mobil di area Jogja.</p>
+      <div class="hero-actions">
+        <a href="konsultasi.html" class="hero-cta">Hubungi Kami</a>
+      <a href="#mengapa" class="hero-secondary">Lihat Keunggulan</a>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="section">
+  <span class="section-label">Tentang Kami</span>
+  <h2 class="section-title">M4M Audio,<br><em>Ketelitian dalam Setiap Detail</em></h2>
+  <p class="section-body">Kami menggabungkan pengalaman teknisi berpengalaman dan komponen premium untuk menghadirkan sistem audio mobil yang tidak hanya bertenaga, tetapi juga jernih dan natural. Setiap instalasi dirancang untuk menyesuaikan dengan karakter kabin dan preferensi pengguna.</p>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3>Keahlian Terpadu</h3>
+      <p>Mulai dari desain kabel hingga tuning frekuensi, setiap langkah dilakukan oleh teknisi yang memahami akustik mobil secara mendalam.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Pilihan Komponen Premium</h3>
+      <p>Hanya komponen dengan toleransi rendah dan kualitas material terbaik yang kami gunakan, agar hasil akhir selalu konsisten.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Pelayanan Personal</h3>
+      <p>Kami tidak menjual paket standar. Sistem dipilih berdasarkan gaya audio dan budget Anda, sehingga hasilnya benar-benar terasa milik Anda.</p>
+    </div>
+  </div>
+</section>
+<section id="mengapa" class="section">
+  <span class="section-label">Mengapa M4M</span>
+  <h2 class="section-title">Standar yang Berbeda<br><em>di Setiap Detail</em></h2>
+  <p class="section-body">Kami tidak hanya menjual perangkat audio. Kami membangun sistem yang tahan lama, mudah dioperasikan, dan paling cocok untuk mobil serta preferensi Anda.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <h3>Komponen Pilihan</h3>
+      <p>Setiap unit melewati pengecekan —  komponen dengan toleransi rendah dan material premium yang lolos standar M4M Audio.</p>
+    </div>
+    <div class="why-card">
+      <h3>Garansi 1 tahun</h3>
+      <p>Investasi Anda terlindungi. Garansi resmi 12 bulan untuk seluruh lini produk, termasuk layanan klaim yang cepat dan tanpa ribet.</p>
+    </div>
+    <div class="why-card">
+      <h3>Instalasi Tersertifikasi</h3>
+      <p>Teknisi bersertifikat dengan pengalaman ratusan instalasi — memastikan setiap kabel, mounting, dan tuning dilakukan dengan sempurna.</p>
+    </div>
+    <div class="why-card">
+      <h3>Konsultasi Gratis</h3>
+      <p>Tidak tahu harus mulai dari mana? Tim ahli kami membantu Anda merancang sistem audio yang pas untuk mobil dan kebutuhan Anda.</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">M<span class="logo-num">4</span>M AUDIO</div>
+  <p class="footer-tagline">Premium Car Audio · Indonesia</p>
+</footer>
+</body>
+</html>

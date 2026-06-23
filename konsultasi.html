@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konsultasi — M4M Audio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #FFC857;
+    --gold-light: #FFE28A;
+    --black: #050505;
+    --off-black: #131313;
+    --surface: #141414;
+    --text-primary: #FFF8EA;
+    --text-secondary: #C6BDAF;
+    --border: rgba(255,200,87,0.2);
+  }
+  body { background: var(--black); color: var(--text-primary); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+  a { color: inherit; }
+  .site-header { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 2rem; background: rgba(10,10,10,0.95); border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .site-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 300; letter-spacing: 0.28em; color: var(--gold); text-transform: uppercase; }
+  .logo-num { font-size: 1.5em; font-weight: 400; }
+  .site-nav { display: flex; gap: 1.75rem; flex-wrap: wrap; align-items: center; }
+  .site-nav a { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-secondary); text-decoration: none; transition: color 0.25s ease; }
+  .site-nav a:hover { color: var(--text-primary); }
+  .site-nav .nav-btn { padding: 0.85rem 1.5rem; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); }
+  .hero { min-height: calc(100vh - 86px); display: grid; place-items: center; padding: 5rem 2rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 18% 22%, rgba(255,200,87,0.18), transparent 24%), radial-gradient(circle at 82% 12%, rgba(255,255,255,0.05), transparent 22%), radial-gradient(circle at 50% 92%, rgba(255,255,255,0.06), transparent 16%); pointer-events: none; }
+  .hero-inner { position: relative; width: min(1120px, 100%); display: grid; gap: 2.5rem; justify-items: center; }
+  .hero-copy { text-align: center; max-width: 720px; }
+  .hero-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 5rem); font-weight: 300; line-height: 1.05; color: var(--text-primary); margin-bottom: 1rem; }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 300; font-style: italic; color: var(--text-secondary); margin-bottom: 2rem; max-width: 620px; }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .hero-cta, .hero-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 36px; border-radius: 999px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.3s ease; }
+  .hero-cta { border: 1px solid var(--gold); color: var(--gold); }
+  .hero-cta:hover { background: var(--gold); color: var(--black); }
+  .hero-secondary { border: 1px solid rgba(255,255,255,0.08); color: var(--text-secondary); }
+  .hero-secondary:hover { color: var(--text-primary); border-color: var(--gold); }
+  .section { padding: 6rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-label { font-size: 10px; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: block; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.15; margin-bottom: 1.5rem; }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-body { font-size: 15px; font-weight: 300; color: var(--text-secondary); max-width: 680px; line-height: 1.85; margin-bottom: 2rem; }
+  .konsultasi-grid { display: grid; gap: 1.5rem; margin-top: 3rem; }
+  .konsultasi-card { padding: 2rem; border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; background: rgba(255,255,255,0.03); }
+  .konsultasi-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.75rem; color: var(--text-primary); }
+  .konsultasi-card p { color: var(--text-secondary); line-height: 1.8; font-size: 14px; }
+  .form-card { padding: 2rem; border-radius: 28px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); margin-top: 2rem; }
+  .form-field { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+  .form-field label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .form-field input,
+  .form-field textarea { width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--text-primary); font-size: 14px; }
+  .form-field textarea { min-height: 160px; resize: vertical; }
+  .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 36px; border-radius: 999px; background: var(--gold); color: var(--black); font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.3s ease; }
+  .btn-primary:hover { background: var(--gold-light); }
+
+  /* SOCIAL MEDIA */
+  .social-media-container {
+    margin-top: 3.5rem;
+    padding: 2.25rem 1.75rem;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .social-media-container h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+  }
+
+  .social-media-container p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  .social-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    align-items: center;
+  }
+
+  .icon-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .icon-btn i {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .social-logo {
+    width: 50px;
+    height:  50px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
+    position: relative;
+    z-index: 1;
+  }
+
+  /* fallback icon if image fails to load */
+  .icon-fallback {
+    font-size: 18px;
+    line-height: 1;
+    z-index: 1;
+    position: relative;
+    color: currentColor;
+  }
+
+
+
+
+  .icon-btn::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.18), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .icon-btn:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,200,87,0.55);
+    background: rgba(255,200,87,0.08);
+    box-shadow: 0 16px 38px rgba(255,200,87,0.14);
+  }
+
+  .icon-btn:hover::after { opacity: 1; }
+
+  .icon-btn:focus-visible {
+    outline: 2px solid rgba(255,200,87,0.7);
+    outline-offset: 3px;
+  }
+
+  .icon-btn.whatsapp { color: #25D366; border-color: rgba(37,211,102,0.35); }
+  .icon-btn.whatsapp:hover { box-shadow: 0 16px 38px rgba(37,211,102,0.18); background: rgba(37,211,102,0.10); }
+  .icon-btn.instagram { color: #E1306C; border-color: rgba(225,48,108,0.35); }
+  .icon-btn.instagram:hover { box-shadow: 0 16px 38px rgba(225,48,108,0.18); background: rgba(225,48,108,0.10); }
+  .icon-btn.tiktok { color: #00F2EA; border-color: rgba(0,242,234,0.35); }
+  .icon-btn.tiktok:hover { box-shadow: 0 16px 38px rgba(0,242,234,0.18); background: rgba(0,242,234,0.10); }
+  .icon-btn.youtube { color: #FF0000; border-color: rgba(255,0,0,0.35); }
+  .icon-btn.youtube:hover { box-shadow: 0 16px 38px rgba(255,0,0,0.18); background: rgba(255,0,0,0.10); }
+  .icon-btn.maps { color: #FFC857; border-color: rgba(255,200,87,0.35); }
+  .icon-btn.maps:hover { box-shadow: 0 16px 38px rgba(255,200,87,0.18); background: rgba(255,200,87,0.10); }
+  @media (max-width: 520px) {
+    .social-media-container { padding: 1.75rem 1.25rem; }
+    .icon-btn { width: 46px; height: 46px; }
+  }
+  footer { padding: 3rem 2rem; border-top: 1px solid var(--border); text-align: center; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 1rem; }
+  .footer-tagline { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-muted); }
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BVZCX7JBCN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BVZCX7JBCN');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-logo">M<span class="logo-num">4</span>M AUDIO</div>
+  <nav class="site-nav">
+    <a href="index.html.html">Beranda</a>
+    <a href="tentang.html">Tentang</a>
+    <a href="proses.html">Proses</a>
+    <a href="konsultasi.html" class="nav-btn">Konsultasi</a>
+  </nav>
+</header>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Konsultasi Gratis</p>
+      <h1 class="hero-title">Bicara dengan Ahli<br><em>M4M Audio</em></h1>
+      <p class="hero-subtitle">Jadwalkan sesi konsultasi tanpa biaya dan temukan sistem audio yang paling tepat untuk mobil dan gaya hidup Anda.</p>
+      <div class="hero-actions">
+        <a href="#form" class="hero-cta">Mulai Konsultasi →</a>
+        <a href="index.html" class="hero-secondary">Kembali ke Beranda</a>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="section">
+  <span class="section-label">Konsultasi</span>
+  <h2 class="section-title">Langkah Pertama Menuju Suara Sempurna</h2>
+  <p class="section-body">Setiap proses dimulai dengan memahami mobil, preferensi musik, dan budjet Anda. Konsultasi M4M Audio membantu menentukan perangkat, instalasi, dan tuning terbaik untuk Anda.</p>
+  <div class="konsultasi-grid">
+    <div class="konsultasi-card">
+      <h3>Analisis Mobil</h3>
+      <p>Kami periksa karakter kabin dan kebutuhan daya sehingga setiap komponen bekerja optimal bersama.</p>
+    </div>
+    <div class="konsultasi-card">
+      <h3>Rekomendasi Sistem</h3>
+      <p>Tim kami menyusun paket yang sesuai dengan keinginan Anda; tidak overkill, tapi tepat.</p>
+    </div>
+    <div class="konsultasi-card">
+      <h3>Estimasi Biaya</h3>
+      <p>Tim kami menyusun paket yang sesuai dengan kebutuhan dan keinginan Anda, tanpa kejutan harga di akhir proses.</p>
+    </div>
+  </div>
+  <div class="social-media-container">
+    <h3>Hubungi & Ikuti Kami</h3>
+    <p>Koneksikan dengan M4M Audio Jogja di berbagai platform digital</p>
+    <div class="social-icons">
+      <a href="https://wa.me/628xxxxxxxxxx" target="_blank" class="icon-btn whatsapp" title="Chat WhatsApp">
+        <img class="social-logo" src="asset/wa.png" alt="WhatsApp" loading="lazy" referrerpolicy="no-referrer"
+          onerror="this.style.display='none';this.parentNode.querySelector('.icon-fallback').style.display='inline-block';" />
+        <span class="icon-fallback"></span>
+      </a>
+
+      <a href="https://instagram.com/username_anda" target="_blank" class="icon-btn instagram" title="Follow Instagram">
+        <img class="social-logo" src="asset/instagram.jpg" alt="Instagram" loading="lazy" referrerpolicy="no-referrer"
+          onerror="this.style.display='none';this.parentNode.querySelector('.icon-fallback').style.display='inline-block';" />
+        <span class="icon-fallback"></span>
+      </a>
+
+      <a href="https://tiktok.com/@username_anda" target="_blank" class="icon-btn tiktok" title="Follow TikTok">
+        <img class="social-logo" src="asset/tiktok.jpg" alt="TikTok" loading="lazy" referrerpolicy="no-referrer"
+          onerror="this.style.display='none';this.parentNode.querySelector('.icon-fallback').style.display='inline-block';" />
+        <span class="icon-fallback"></span>
+      </a>
+
+      <a href="https://maps.app.goo.gl/xxxxxxxxxxxx" target="_blank" class="icon-btn maps" title="Lokasi Bengkel">
+        <img class="social-logo" src="asset/maps.jpg" alt="Lokasi" loading="lazy" referrerpolicy="no-referrer"
+          onerror="this.style.display='none';this.parentNode.querySelector('.icon-fallback').style.display='inline-block';" />
+        <span class="icon-fallback"></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">M4M AUDIO</div>
+  <p class="footer-tagline">Premium Car Audio · Indonesia</p>
+</footer>
+</body>
+</html>
